@@ -1,17 +1,32 @@
 <template>
   <div id="app">
-    <img alt="Vue logo" src="./assets/logo.png">
-    <HelloWorld msg="Welcome to Your Vue.js App"/>
+         <router-view/>
+         <HeaderApp />
   </div>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import HeaderApp from './components/HeaderApp.vue'
 
 export default {
   name: 'App',
   components: {
-    HelloWorld
+    // HelloWorld
+    HeaderApp
+  },
+  created() {
+    this.$store.dispatch("laodUsers");
+    this.$store.dispatch('loadCurrentUser');
+  },
+
+  watch: {
+    "$store.state.users": {
+      deep: true,
+      handler(users) {
+        localStorage.setItem("users", JSON.stringify(users));
+        console.log("users saved!");
+      }
+    }
   }
 }
 </script>
